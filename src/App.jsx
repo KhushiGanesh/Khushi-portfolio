@@ -9,13 +9,33 @@ const resumePath = '/Khushi-Palankar-Resume.pdf'
 const socials = { github: 'https://github.com/KhushiGanesh', linkedin: 'https://www.linkedin.com/in/khushi-palankar-66a027261/' }
 
 const projects = [
-  {
-    number: '01', title: 'ADTS – Aircraft Defects Tracking System', category: 'Enterprise Aircraft Maintenance Application',
-    description: 'An ongoing intranet-focused project to help record, search and refer to aircraft snags and rectifications, creating a useful historical knowledge base for maintenance teams.',
-    stack: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'Docker'],
-    accent: 'from-sky-500/25 via-cyan-500/10 to-transparent', icon: Database,
-    highlights: ['Aircraft snag and rectification records', 'Searchable historical defect information', 'Designed for an offline enterprise environment']
-  },
+  
+{
+  number: '01',
+  title: 'ADTS – Aircraft Defects Tracking System',
+  category: 'Live Full Stack Java Application',
+  description: 'A full-stack aircraft maintenance tracking application that manages aircraft records, defect (snag) reporting, historical snag searches, rectifications and approval workflows. Deployed as a live demonstration using synthetic data.',
+  stack: [
+    'Java',
+    'Spring Boot',
+    'REST APIs',
+    'React',
+    'PostgreSQL',
+    'Docker',
+    'Render',
+    'Vercel'
+  ],
+  accent: 'from-sky-500/25 via-cyan-500/10 to-transparent',
+  icon: Database,
+  liveUrl: 'https://aircraft-defects-tracking-system.vercel.app/',
+  githubUrl: 'https://github.com/KhushiGanesh/aircraft-defects-tracking-system',
+  highlights: [
+    'Aircraft records and snag management',
+    'Searchable historical Snag Tree',
+    'Rectification and approval workflows',
+    'Live deployment with PostgreSQL database'
+  ]
+},
   {
     number: '02', title: 'AQIP – Quality Improvement Portal', category: 'Enterprise Quality Workflow Application',
     description: 'An ongoing portal project to support quality-improvement proposals, completion reports and responsibility workflows in an offline enterprise environment.',
@@ -127,7 +147,38 @@ export default function App() {
       </div></section>
 
       <section id="projects" className="section-space"><div className="container-shell"><SectionHeading eyebrow="04 / SELECTED WORK" title="Projects I'm proud of." detail="A selection of applications that helped me explore full-stack development, integrations and applied machine learning."/>
-        <div className="space-y-5">{projects.map((project, i) => <Reveal key={project.number} delay={i * .08}><article className="project-card"><div className={`project-art bg-gradient-to-br ${project.accent}`}><div className="project-art-grid"/><div className="project-number">{project.number}</div><div className="project-symbol"><project.icon size={43} strokeWidth={1.25}/></div><span className="project-art-caption">{project.category}</span></div><div className="project-info"><p className="eyebrow">FEATURED PROJECT</p><div className="flex items-center justify-between gap-3"><h3>{project.title}</h3><span className="project-arrow"><ArrowUpRight size={18}/></span></div><p className="project-description">{project.description}</p><ul className="project-highlights">{project.highlights.map(h=><li key={h}>{h}</li>)}</ul><div className="mt-6 flex flex-wrap gap-2">{project.stack.map(s=><span className="mini-tag" key={s}>{s}</span>)}</div></div></article></Reveal>)}</div>
+        <div className="space-y-5">{projects.map((project, i) => <Reveal key={project.number} delay={i * .08}><article className="project-card"><div className={`project-art bg-gradient-to-br ${project.accent}`}><div className="project-art-grid"/><div className="project-number">{project.number}</div><div className="project-symbol"><project.icon size={43} strokeWidth={1.25}/></div><span className="project-art-caption">{project.category}</span></div><div className="project-info"><p className="eyebrow">FEATURED PROJECT</p><div className="flex items-center justify-between gap-3"><h3>{project.title}</h3><span className="project-arrow"><ArrowUpRight size={18}/></span></div><p className="project-description">{project.description}</p><ul className="project-highlights">{project.highlights.map(h=><li key={h}>{h}</li>)}</ul>
+<div className="mt-6 flex flex-wrap gap-2">
+  {project.stack.map(s => (
+    <span className="mini-tag" key={s}>{s}</span>
+  ))}
+</div>
+
+{(project.liveUrl || project.githubUrl) && (
+  <div className="mt-7 flex flex-wrap gap-3">
+    {project.liveUrl && (
+      <a
+        href={project.liveUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="button-primary"
+      >
+        Live Demo <ExternalLink size={15} />
+      </a>
+    )}
+
+    {project.githubUrl && (
+      <a
+        href={project.githubUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="button-outline"
+      >
+        <Github size={16} /> GitHub Source
+      </a>
+    )}
+  </div>
+)}</div></article></Reveal>)}</div>
       </div></section>
 
       <section id="certifications" className="section-space"><div className="container-shell"><SectionHeading eyebrow="05 / CERTIFICATIONS" title="Learning beyond the classroom."/>
